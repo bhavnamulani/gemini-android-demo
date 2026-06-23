@@ -1,6 +1,6 @@
 # 🤖 Gemini Android Demo
 
-> A production-ready Android app showcasing Google Gemini AI integration with modern Android stack — Jetpack Compose, MVVM, Coroutines, and Hilt.
+> A beginner-friendly Android app demonstrating Google Gemini AI integration using Jetpack Compose and MVVM — clean, simple, no over-engineering.
 
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
@@ -11,19 +11,20 @@
 
 ## ✨ Features
 
--  Real-time AI chat powered by **Google Gemini API**
-- Fully built with **Jetpack Compose** — no XML
-- Clean **MVVM architecture** with proper separation of concerns
-- Dependency injection via **Hilt**
-- Async operations with **Kotlin Coroutines & Flow**
-- streaming responses for a smooth chat experience
-- Dark & Light theme support
+- 💬 AI chat powered by **Google Gemini API**
+- 🎨 Fully built with **Jetpack Compose** — no XML
+- 🏗️ Simple **MVVM architecture**
+- ⚡ Async with **Kotlin Coroutines & StateFlow**
+- 📋 Multiple screens — Chat, Available Jobs, Scroll Form
 
 ---
 
-| Chat Screen | Response Stream |
+## 📸 Screenshots
+
+<!-- Add screenshots here -->
+| Chat Screen | Jobs Screen |
 |---|---|
-| ![chat](#) | ![stream](#) |
+| ![chat](#) | ![jobs](#) |
 
 ---
 
@@ -32,15 +33,14 @@
 | Layer | Technology |
 |---|---|
 | UI | Jetpack Compose, Material 3 |
-| Architecture | MVVM, Clean Architecture |
-| AI | Google Gemini API (gemini-pro) |
-| DI | Hilt |
+| Architecture | MVVM |
+| AI | Google Gemini SDK |
 | Async | Coroutines, StateFlow |
 | Build | Gradle KTS |
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 - Android Studio Hedgehog or later
@@ -60,72 +60,33 @@
    GEMINI_API_KEY=your_api_key_here
    ```
 
-3. **Build & Run**
+3. **Build & Run** in Android Studio or:
    ```bash
    ./gradlew assembleDebug
    ```
 
 ---
 
-## Architecture
+## 🏗️ Project Structure
 
 ```
-app/
+com.bhavna.geminidemo/
 ├── data/
-│   ├── repository/       # GeminiRepository
-│   └── remote/           # API client setup
-├── domain/
-│   └── usecase/          # Business logic
-├── presentation/
-│   ├── viewmodel/        # ChatViewModel
-│   └── ui/               # Compose screens
-└── di/                   # Hilt modules
+│   └── GeminiRepository       # Handles Gemini API calls
+├── ui/
+│   ├── theme/                 # App theme
+│   ├── ChatScreen.kt          # Main AI chat UI
+│   ├── ChatViewModel.kt       # Chat state & logic
+│   ├── AvailableJobsScreen.kt # Jobs listing screen
+│   └── ScrollViewScreenForm.kt# Form screen
+└── MainActivity.kt            # Entry point & navigation
 ```
 
 ---
 
-## 🔑 Key Implementation
+## 👨‍💻 Author
 
-### Streaming Gemini Response
-```kotlin
-viewModelScope.launch {
-    geminiRepository.generateContentStream(prompt)
-        .collect { chunk ->
-            _uiState.update { it.copy(response = it.response + chunk) }
-        }
-}
-```
-
-### Hilt DI Setup
-```kotlin
-@Module
-@InstallIn(SingletonComponent::class)
-object AiModule {
-    @Provides
-    fun provideGeminiModel(): GenerativeModel =
-        GenerativeModel(modelName = "gemini-pro", apiKey = BuildConfig.GEMINI_API_KEY)
-}
-```
-
----
-
-## Contributing
-
-PRs are welcome! If you find a bug or want to add a feature, feel free to open an issue.
-
----
-
-## 📄 License
-
-```
-MIT License — feel free to use this in your own projects.
-```
-
----
-
-##  Author
-
-**Bhavna Mulani** — 10yr Android Engineer  
+**Bhavna Mulani** — Senior Android Engineer  
 [![GitHub](https://img.shields.io/badge/GitHub-bhavnamulani-181717?style=flat&logo=github)](https://github.com/bhavnamulani)
 
 ---
