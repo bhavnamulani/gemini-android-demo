@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "604424552783",
+    "project_id": "geminiandroiddemo",
+    "storage_bucket": "geminiandroiddemo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:604424552783:android:4e9c3a562a04973b6c453a",
+        "android_client_info": {
+          "package_name": "com.bhavna.geminidemo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAh3vCH4wYHVG3HxC9Z9iCETdqigV9JsPk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
