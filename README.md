@@ -1,94 +1,82 @@
-# 🤖 Gemini Android Demo
+# Gemini Android Demo
 
-> A beginner-friendly Android app demonstrating Google Gemini AI integration using Jetpack Compose and MVVM — clean, simple, no over-engineering.
+**Generative AI integration for native Android | Kotlin · Jetpack Compose · Firebase AI**
 
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white) ![Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase%20AI-FFCA28?logo=firebase&logoColor=black)
 
----
+A personal proof of concept demonstrating how to integrate AI text generation into a Compose UI with asynchronous requests and reactive screen state.
 
-## ✨ Features
+## Implemented features
 
-- 💬 AI chat powered by **Google Gemini API**
-- 🎨 Fully built with **Jetpack Compose** — no XML
-- 🏗️ Simple **MVVM architecture**
-- ⚡ Async with **Kotlin Coroutines & StateFlow**
-- 📋 Multiple screens — Chat, Available Jobs, Scroll Form
+- Compose chat interface with user messages and generated responses.
+- Google Gemini model integration through Firebase AI.
+- Reactive message and loading state using StateFlow.
+- Additional job-list and scrolling-form sample screens.
 
----
+## Architecture
 
-## 📸 Screenshots
+```mermaid
+flowchart LR
+    UI[ChatScreen] --> VM[ChatViewModel]
+    VM --> R[GeminiRepository]
+    R --> AI[Firebase AI / Gemini]
+    VM -->|Messages and loading state| UI
+```
 
-<!-- Add screenshots here -->
-| Chat Screen | Jobs Screen |
-|---|---|
-| ![chat](#) | ![jobs](#) |
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
+| Area | Technology |
+| --- | --- |
 | UI | Jetpack Compose, Material 3 |
-| Architecture | MVVM |
-| AI | Google Gemini SDK |
-| Async | Coroutines, StateFlow |
-| Build | Gradle KTS |
+| Presentation | MVVM, ViewModel, StateFlow |
+| AI | Firebase AI Kotlin SDK |
+| Concurrency | Coroutines, viewModelScope |
+| Build | Gradle Kotlin DSL, version catalog |
 
----
+### Design decisions and boundaries
 
-## 🚀 Getting Started
+- The repository wraps the model request in a suspending function.
+- The ViewModel owns message and loading state, rather than placing API calls in UI code.
+- Chat history is currently in memory; each model call sends an individual prompt.
+- Errors currently return as text; typed error states, retry and cancellation-safe handling are improvement opportunities.
 
-### Prerequisites
-- Android Studio Hedgehog or later
-- Android SDK 26+
-- Google Gemini API Key → [Get it here](https://makersuite.google.com/app/apikey)
+## Getting started
 
-### Setup
+1. Clone the repository and open it in an Android Studio version compatible with the Gradle configuration. Install Android SDK 36.
+2. Set up your own Firebase Android project for application ID `com.bhavna.geminidemo`, enable Firebase AI for the configured backend and use your own `app/google-services.json`.
+3. Sync Gradle and run on a device/emulator with API 28 or newer.
 
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/bhavnamulani/gemini-android-demo.git
-   cd gemini-android-demo
-   ```
-
-2. **Add your API key** in `local.properties`
-   ```
-   GEMINI_API_KEY=your_api_key_here
-   ```
-
-3. **Build & Run** in Android Studio or:
-   ```bash
-   ./gradlew assembleDebug
-   ```
-
----
-
-## 🏗️ Project Structure
-
+```bash
+git clone https://github.com/bhavnamulani/gemini-android-demo.git
+cd gemini-android-demo
+./gradlew assembleDebug
 ```
-com.bhavna.geminidemo/
-├── data/
-│   └── GeminiRepository       # Handles Gemini API calls
+
+Model availability depends on your Firebase configuration, service access and quotas. Do not commit private credentials or server-side keys.
+
+## Source layout
+
+```text
+app/src/main/java/com/bhavna/geminidemo/
+├── data/GeminiRepository.kt
 ├── ui/
-│   ├── theme/                 # App theme
-│   ├── ChatScreen.kt          # Main AI chat UI
-│   ├── ChatViewModel.kt       # Chat state & logic
-│   ├── AvailableJobsScreen.kt # Jobs listing screen
-│   └── ScrollViewScreenForm.kt# Form screen
-└── MainActivity.kt            # Entry point & navigation
+│   ├── ChatScreen.kt
+│   ├── ChatViewModel.kt
+│   ├── AvailableJobsScreen.kt
+│   ├── ScrollViewScreenForm.kt
+│   └── theme/
+└── MainActivity.kt
 ```
 
----
+## Roadmap
 
-## 👨‍💻 Author
+- [ ] Add real screenshots and demo recording.
+- [ ] Introduce typed UI state, retry and cancellation handling.
+- [ ] Inject the AI repository and add fake-backed tests.
+- [ ] Review App Check, usage limits and privacy.
+- [ ] Add verified build and test workflow.
+- [ ] Explore conversational context and RAG in future enhancements.
 
-**Bhavna Mulani** — Senior Android Engineer  
-[![GitHub](https://img.shields.io/badge/GitHub-bhavnamulani-181717?style=flat&logo=github)](https://github.com/bhavnamulani)
+This is an AI integration demo, not a production service or a completed RAG system. Builds and functional tests have not been independently verified.
 
----
+## Author
 
-⭐ If this helped you, consider giving it a star!
+[Bhavna Mulani](https://github.com/bhavnamulani) · Senior Android Developer
